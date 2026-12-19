@@ -52,7 +52,7 @@ _load_secrets_manager_env()
 
 app = Flask(__name__)
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "notifications.db")
+DB_PATH = os.getenv("DATABASE_PATH", os.path.join(os.path.dirname(__file__), "notifications.db"))
 
 SMTP_HOST = os.getenv("SMTP_HOST", "").strip()
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))

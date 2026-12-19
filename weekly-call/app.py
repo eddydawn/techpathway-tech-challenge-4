@@ -78,7 +78,7 @@ if USE_S3:
     )
     S3_BASE = f"https://{S3_BUCKET}.s3.amazonaws.com/"
 
-SQLITE_PATH   = os.path.join(os.path.dirname(__file__), "app.db")
+SQLITE_PATH = os.getenv("DATABASE_PATH", os.path.join(os.path.dirname(__file__), "app.db"))
 ALLOWED_IMAGE = {"png","jpg","jpeg","gif","webp"}
 ALLOWED_VIDEO = {"mp4","mov","avi","webm"}
 ALLOWED_FILE  = ALLOWED_IMAGE | ALLOWED_VIDEO | {"pdf","docx","txt"}
@@ -187,10 +187,9 @@ def execute(sql, params=()):
 # ── Force HTTPS in production ─────────────────────────────────────────────────
 @app.before_request
 def force_https():
-    if os.getenv("FLASK_ENV") == "production":
+    if os.getenv("ENABLE_HTTPS_REDIRECT", "false").lower() == "true":
         if request.headers.get("X-Forwarded-Proto") == "http":
             return redirect(request.url.replace("http://", "https://", 1), code=301)
-
 # ── Error handlers ────────────────────────────────────────────────────────────
 @app.errorhandler(404)
 def not_found(e):

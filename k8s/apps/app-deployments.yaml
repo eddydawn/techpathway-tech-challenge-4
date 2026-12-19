@@ -1,0 +1,171 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weekly-call
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: weekly-call
+  template:
+    metadata:
+      labels:
+        app: weekly-call
+    spec:
+      containers:
+        - name: weekly-call
+          image: 369607682838.dkr.ecr.us-east-1.amazonaws.com/weekly-call:1.3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5111
+          env:
+            - name: DATABASE_PATH
+              value: /data/app.db
+            - name: NOTIFICATION_SERVICE_URL
+              value: http://action-messages:5001
+            - name: WAREHOUSE_SERVICE_URL
+              value: http://techpathway-warehouse:5002
+            - name: NOTIFICATION_PUBLIC_URL
+              value: ""
+            - name: WAREHOUSE_PUBLIC_URL
+              value: ""
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: weekly-call-secrets
+                  key: SECRET_KEY
+          volumeMounts:
+            - name: database
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5111
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5111
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+      volumes:
+        - name: database
+          persistentVolumeClaim:
+            claimName: weekly-call-pvc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: action-messages
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: action-messages
+  template:
+    metadata:
+      labels:
+        app: action-messages
+    spec:
+      containers:
+        - name: action-messages
+          image: 369607682838.dkr.ecr.us-east-1.amazonaws.com/action-messages:1.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5001
+          env:
+            - name: DATABASE_PATH
+              value: /data/notifications.db
+          volumeMounts:
+            - name: database
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+            initialDelaySeconds: 25
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: database
+          persistentVolumeClaim:
+            claimName: action-messages-pvc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: techpathway-warehouse
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: techpathway-warehouse
+  template:
+    metadata:
+      labels:
+        app: techpathway-warehouse
+    spec:
+      containers:
+        - name: techpathway-warehouse
+          image: 369607682838.dkr.ecr.us-east-1.amazonaws.com/techpathway-warehouse:1.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5002
+          env:
+            - name: DATABASE_PATH
+              value: /data/warehouse.db
+          volumeMounts:
+            - name: database
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5002
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5002
+            initialDelaySeconds: 25
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: database
+          persistentVolumeClaim:
+            claimName: warehouse-pvc

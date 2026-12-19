@@ -5,7 +5,7 @@ Run: python3 db_init.py
 
 import sqlite3, os
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "app.db")
+DB_PATH = os.getenv("DATABASE_PATH", os.path.join(os.path.dirname(__file__), "app.db"))
 
 
 def init_db():

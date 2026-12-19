@@ -4,3 +4,9 @@ __pycache__/
 venv/
 .env
 notifications.db
+
+# SQLite databases and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3

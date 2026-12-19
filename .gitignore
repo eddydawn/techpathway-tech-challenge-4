@@ -2,3 +2,29 @@
 __pycache__/
 *.pyc
 .vscode/
+
+# Python virtual environments
+venv/
+.venv/
+
+# SQLite databases and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Python-generated files
+*.py[cod]
+.monitoring-grafana-password
+
+# Terraform state, plans, and downloaded providers
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+.terraform/
+
+# Temporary Microsoft Office files
+~$*.docx
+~$*.xlsx
+~$*.pptx

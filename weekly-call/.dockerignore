@@ -6,3 +6,9 @@ venv/
 .env
 app.db
 .vscode/
+
+# SQLite databases and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3

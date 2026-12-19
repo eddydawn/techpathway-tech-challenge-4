@@ -26,7 +26,7 @@ app = Flask(__name__)
 log = logging.getLogger("techpathway-warehouse")
 logging.basicConfig(level=logging.INFO)
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "warehouse.db")
+DB_PATH = os.getenv("DATABASE_PATH", os.path.join(os.path.dirname(__file__), "warehouse.db"))
 STATUS_FLOW = ["received", "picking", "packed", "shipped"]
 
 # Mirrors the 8 TC products from the main app's db_init.py so this service has

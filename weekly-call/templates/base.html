@@ -61,23 +61,29 @@
         <span class="nav-label">SQL Console</span>
         <span class="nav-glow"></span>
       </a>
+      {% if warehouse_public_url or notification_public_url %}
       <div class="nav-section-label" style="padding:14px 18px 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.5">Services</div>
+      {% if warehouse_public_url %}
       <a href="{{ warehouse_public_url }}" target="_blank" rel="noopener" class="nav-link">
         <span class="nav-icon"><i class="fa-solid fa-warehouse"></i></span>
         <span class="nav-label">Warehouse</span>
         <span class="nav-glow"></span>
       </a>
+      {% endif %}
+      {% if notification_public_url %}
       <a href="{{ notification_public_url }}" target="_blank" rel="noopener" class="nav-link">
         <span class="nav-icon"><i class="fa-solid fa-envelope"></i></span>
         <span class="nav-label">Notifications</span>
         <span class="nav-glow"></span>
       </a>
+      {% endif %}
+      {% endif %}
     </nav>
 
     <div class="sidebar-footer">
       <div class="sidebar-footer-info">
         <i class="fa-solid fa-circle" style="color:#22c55e;font-size:8px"></i>
-        MySQL · S3 Connected
+        SQLite · EBS Persistent Storage
       </div>
     </div>
   </aside>
