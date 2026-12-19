@@ -28,3 +28,4 @@ tfplan
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx
+.DS_Store
